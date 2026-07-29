@@ -1,10 +1,17 @@
 const express = require('express');
-const foodModel = require('../models/food.model');
-
+const foodController = require('../controllers/food.controller');
+const authMiddleware = require('../middleware/auth.middleware');
+const multer = require('multer')
 const router = express.Router();
 
-// router.post('/')
+const upload = multer({
+    storage: multer.memoryStorage(),
+})
+router.post('/',authMiddleware.authFoodPartnerMiddleware,upload.single("video"), foodController.createFood)
 
+router.get("/", authMiddleware.authUserMiddleware,foodController.getFoodItems, (req, res)=>{
+
+})
 
 
 module.exports =  router;

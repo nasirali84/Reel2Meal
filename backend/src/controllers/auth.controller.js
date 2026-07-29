@@ -124,6 +124,7 @@ async function loginFoodPartner(req, res){
     const token= jwt.sign({
         userId: user._id
     }, process.env.JWT_SECRET);
+    res.cookie("token", token);
 
     res.status(200).json({
         message: "User Logged in Successfully",
